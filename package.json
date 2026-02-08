@@ -15,9 +15,11 @@
     "@heroicons/react": "^2.2.0",
     "clsx": "^2.1.1",
     "linkedom": "^0.18.12",
+    "lz-string": "^1.5.0",
     "next": "16.1.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",
+    "react-error-boundary": "^6.1.1",
     "use-debounce": "^10.1.0",
     "user-agents": "^1.1.669"
   },
