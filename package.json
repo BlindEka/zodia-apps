@@ -14,10 +14,12 @@
   "dependencies": {
     "@heroicons/react": "^2.2.0",
     "clsx": "^2.1.1",
+    "linkedom": "^0.18.12",
     "next": "16.1.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "use-debounce": "^10.1.0"
+    "use-debounce": "^10.1.0",
+    "user-agents": "^1.1.669"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -25,6 +27,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/user-agents": "^1.0.4",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "jest": "^30.2.0",
