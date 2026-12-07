@@ -1,15 +1,14 @@
 import { Metadata } from "next";
-import { isValidLangCode, maxTextLength, translateText } from "@/lib/translation";
+import {
+  supportedSourceLangCodes,
+  supportedTargetLangCodes,
+  translateText,
+} from "@/lib/translation";
+import { TEXT_TRANSLATION_MAX_CHARS } from "@/lib/limits";
 import LZString from "lz-string";
-import { TranslatorContextProvider } from "@/features/translator/context/translator";
-import {
-  TextTranslation,
-  TextTranslationSkeleton,
-} from "@/features/translator/ui/text-translation";
-import {
-  LanguageSelector,
-  LanguageSelectorSkeleton,
-} from "@/features/translator/ui/LanguageSelector";
+import { TranslatorContextProvider } from "@/app/translator/context/translator";
+import { TextTranslation, TextTranslationSkeleton } from "@/app/translator/text-translation";
+import { LanguageSelector, LanguageSelectorSkeleton } from "@/app/translator/LanguageSelector";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
@@ -27,13 +26,13 @@ export default async function page(props: {
   searchParams?: Promise<Partial<TranslatorSearchParams>>;
 }) {
   const searchParams = (await props.searchParams) || {};
-  const sl = isValidLangCode(searchParams.sl, "source") ? searchParams.sl! : "auto";
+  const sl = supportedSourceLangCodes.includes(searchParams.sl!) ? searchParams.sl! : "auto";
   const tl =
-    searchParams.tl == sl || !isValidLangCode(searchParams.tl, "target")
+    searchParams.tl === sl || !supportedTargetLangCodes.includes(searchParams.tl!)
       ? sl == "en"
         ? "id"
         : "en"
-      : searchParams.tl;
+      : searchParams.tl!;
   let text = searchParams.text && LZString.decompressFromBase64(searchParams.text);
   if (!text) text = searchParams.text ? decodeURIComponent(searchParams.text) : "";
   return (
@@ -59,7 +58,9 @@ async function TranslatorApp({ sl, tl, text }: { sl: string; tl: string; text: s
   let translatedText: string | null | undefined;
 
   try {
-    translatedText = text ? await translateText(sl, tl, text.slice(0, maxTextLength)) : "";
+    translatedText = text
+      ? await translateText(sl, tl, text.slice(0, TEXT_TRANSLATION_MAX_CHARS))
+      : "";
   } catch (error) {
     console.error(error);
     translatedText = null;

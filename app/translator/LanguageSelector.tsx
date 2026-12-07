@@ -1,10 +1,10 @@
 "use client";
 
-import languages from "@public/translator/languages.json";
-import { announceScreenReader } from "@lib/utils";
+import languages from "@/public/translator/languages.json";
+import { announceScreenReader } from "@/lib/utils";
 import { ArrowsRightLeftIcon } from "@heroicons/react/24/solid";
 import { useEffect, useMemo, useRef } from "react";
-import { useTranslator } from "@/features/translator/hooks/useTranslator";
+import { useTranslator } from "@/app/translator/hooks/useTranslator";
 
 export function LanguageSelector() {
   const { sl, tl, changeLanguage, swapLanguage } = useTranslator();

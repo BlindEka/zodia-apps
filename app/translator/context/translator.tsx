@@ -1,6 +1,6 @@
 "use client";
 
-import { maxTextLength } from "@/lib/translation";
+import { TEXT_TRANSLATION_MAX_CHARS } from "@/lib/limits";
 import { splitText } from "@/lib/utils";
 import { createContext, ReactNode, useReducer } from "react";
 
@@ -31,7 +31,7 @@ export function TranslatorContextProvider({
       text: defaultText,
     },
     (initState) => {
-      const splittedText = getSplittedText(initState.text, maxTextLength);
+      const splittedText = getSplittedText(initState.text, TEXT_TRANSLATION_MAX_CHARS);
       return { ...initState, text: splittedText[0], index: 0, splittedText };
     },
   );
@@ -55,7 +55,7 @@ function translatorContextReducer(
       };
     }
     case "change_text": {
-      const splittedText = getSplittedText(action.newText, maxTextLength);
+      const splittedText = getSplittedText(action.newText, TEXT_TRANSLATION_MAX_CHARS);
       return {
         ...prevState,
         splittedText,
@@ -90,5 +90,5 @@ type ChangeIndexAction = { type: "change_index"; newIndex: number };
 type TranslatorDispatchAction = ChangeLanguageAction | ChangeTextAction | ChangeIndexAction;
 
 function getSplittedText(text: string, maxLength: number) {
-  return splitText(text, maxLength, ["\n", ".", ",", " ", void 0]);
+  return splitText(text, maxLength, ["\n", ".", ",", " "])[0];
 }

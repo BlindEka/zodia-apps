@@ -1,34 +1,34 @@
 export function splitText(
   text: string,
-  maxLength: number,
-  splitter?: string | (string | undefined)[],
-): string[] {
+  maxBytesLength: number,
+  splitter?: string | string[],
+): [string[], string] {
   if (Array.isArray(splitter)) {
-    let result: string[];
     for (const s of splitter) {
-      result = splitText(text, maxLength, s);
-      if (result.every((t) => t.length <= maxLength)) return result;
+      const [chunks, sep] = splitText(text, maxBytesLength, s);
+      if (chunks.every((t) => Buffer.from(t).length <= maxBytesLength)) return [chunks, sep];
     }
-    return result!;
+    return splitText(text, maxBytesLength)
   }
 
-  if (splitter === undefined) {
+  if (!splitter) {
+    let bytes = Buffer.from(text)
     const result: string[] = [];
-    do {
-      result.push(text.slice(0, maxLength));
-      text = text.slice(maxLength);
-    } while (text);
-    return result;
+    while (bytes.length) {
+      result.push(bytes.slice(0, maxBytesLength).toString('utf-8'));
+      bytes = bytes.slice(maxBytesLength);
+    } ;
+    return [result, ''];
   }
 
   const result: Array<string>[] = [[]];
   text.split(splitter).forEach((t) => {
-    if (result[result.length - 1].join(splitter).length + splitter.length + t.length > maxLength) {
+    if (Buffer.from(result[result.length - 1].concat([t]).join(splitter)).length> maxBytesLength) {
       result.push([]);
     }
     result[result.length - 1].push(t);
   });
-  return result.map((a) => a.join(splitter));
+  return [result.map((a) => a.join(splitter)), splitter];
 }
 
 export function announceScreenReader(text: string) {

@@ -1,11 +1,11 @@
 "use client";
 
-import { usePathname, useSearchParams, useRouter } from "next/navigation";
-import { useTransition, useContext, useRef, useEffect } from "react";
-import { TranslatorContext } from "../context/translator";
-import { useDebouncedCallback } from "use-debounce";
+import { TEXT_TRANSLATION_MAX_CHARS } from "@/lib/limits";
 import LZString from "lz-string";
-import { maxTextLength } from "@/lib/translation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useContext, useEffect, useRef, useTransition } from "react";
+import { useDebouncedCallback } from "use-debounce";
+import { TranslatorContext } from "../context/translator";
 
 export function useTranslator() {
   const [isUpdating, startTransition] = useTransition();
@@ -49,7 +49,11 @@ export function useTranslator() {
     },
     changeText(newText: string, debounce: boolean = true) {
       dispatch({ type: "change_text", newText });
-      (debounce ? debouncedChangeRoute : changeRoute)(sl, tl, newText.slice(0, maxTextLength));
+      (debounce ? debouncedChangeRoute : changeRoute)(
+        sl,
+        tl,
+        newText.slice(0, TEXT_TRANSLATION_MAX_CHARS),
+      );
     },
     changeIndex(newIndex: number) {
       if (newIndex < 0 || newIndex > splittedText.length - 1) return;
