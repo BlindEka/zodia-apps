@@ -3,8 +3,8 @@ import { useMemo, useRef } from "react";
 import { BigCard } from "../cards";
 import { PlayTTSButton } from "../buttons";
 import { splitText } from "@/lib/utils";
-import { useTranslator } from "@/features/translator/hooks/useTranslator";
-import { maxTextLength } from "@/lib/translation";
+import { useTranslator } from "@/app/translator/hooks/useTranslator";
+import { TEXT_TRANSLATION_MAX_CHARS } from "@/lib/limits";
 
 export function SourceText() {
   const { sl, text, changeText } = useTranslator();
@@ -12,8 +12,8 @@ export function SourceText() {
   const hasPaste = useRef(false);
   const ttsSources = useMemo(() => {
     if (!sl || sl == "auto" || !text) return;
-    return splitText(text, 200, ["\n", ".", ",", " ", undefined]).map(
-      (t) => `/api/translator/translate/tts?tl=${sl}&text=${encodeURIComponent(t)}`,
+    return splitText(text, 200, ["\n", ".", ",", " "])[0].map(
+      (t) => `/api/translator/translate?type=tts&tl=${sl}&text=${encodeURIComponent(t)}`,
     );
   }, [sl, text]);
 
@@ -47,13 +47,13 @@ export function SourceText() {
             if (hasPaste.current || !newText) {
               hasPaste.current = false;
               changeText(newText, false);
-            } else if (newText.length <= maxTextLength) changeText(newText);
+            } else if (newText.length <= TEXT_TRANSLATION_MAX_CHARS) changeText(newText);
           }}
         />
       </div>
 
       <p className="text-sm md:text-base text-center">
-        {text.length} / {maxTextLength} characters used
+        {text.length} / {TEXT_TRANSLATION_MAX_CHARS} characters used
       </p>
 
       <div className="flex justify-start gap-2">
@@ -91,7 +91,7 @@ export function SourceTextSkeleton({ text }: { text: string; disabled?: boolean 
       </div>
 
       <p className="text-sm md:text-base text-center">
-        {text.length} / {maxTextLength} characters used
+        {text.length} / {TEXT_TRANSLATION_MAX_CHARS} characters used
       </p>
 
       <div className="flex justify-start gap-2">

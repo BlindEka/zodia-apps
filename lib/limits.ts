@@ -1,0 +1,2 @@
+export const TEXT_TRANSLATION_MAX_CHARS = 5000;
+

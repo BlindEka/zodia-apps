@@ -3,7 +3,7 @@
 import { DocumentDuplicateIcon, SpeakerWaveIcon } from "@heroicons/react/24/solid";
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
-import { announceScreenReader } from "@lib/utils";
+import { announceScreenReader } from "@/lib/utils";
 
 export function CopyButton({ text, disabled }: { text?: string; disabled?: boolean }) {
   async function handleClick() {

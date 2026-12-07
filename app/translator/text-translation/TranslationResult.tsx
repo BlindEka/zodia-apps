@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { CopyButton, PlayTTSButton } from "../buttons";
 import { ArrowPathIcon, ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/solid";
 import { announceScreenReader, splitText } from "@/lib/utils";
-import { useTranslator } from "@/features/translator/hooks/useTranslator";
+import { useTranslator } from "@/app/translator/hooks/useTranslator";
 import { useDebouncedCallback } from "use-debounce";
 
 export function TranslationResult() {
@@ -12,8 +12,8 @@ export function TranslationResult() {
     useTranslator();
   const ttsSources = useMemo(() => {
     if (!translatedText) return;
-    return splitText(translatedText, 200, ["\n", ".", ",", " ", undefined]).map(
-      (t) => `/api/translator/translate/tts?tl=${tl}&text=${encodeURIComponent(t)}`,
+    return splitText(translatedText, 200, ["\n", ".", ",", " "])[0].map(
+      (t) => `/api/translator/translate?type=tts&tl=${tl}&text=${encodeURIComponent(t)}`,
     );
   }, [tl, translatedText]);
   const announceSR = useDebouncedCallback(announceScreenReader, 300);
